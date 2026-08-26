@@ -121,7 +121,7 @@ const Projects = () => {
                       tabIndex={-1}
                       inert=""
                       sandbox="allow-scripts allow-same-origin"
-                      className="w-[260%] h-[260%] scale-[0.385] origin-top-left border-0 pointer-events-none opacity-90 group-hover:opacity-100 transition-opacity duration-500"
+                      className="w-[160%] h-[160%] scale-[0.625] origin-top-left border-0 pointer-events-none opacity-90 group-hover:opacity-100 transition-opacity duration-500"
                       loading="lazy"
                     />
                   ) : (

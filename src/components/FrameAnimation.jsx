@@ -90,12 +90,12 @@ const FrameAnimation = () => {
     const ctx = canvas.getContext('2d', { alpha: false }); // Optimization: disable alpha
     let cw = window.innerWidth;
     let ch = window.innerHeight;
-    let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
     
     const setCanvasSize = () => {
       cw = window.innerWidth;
       ch = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(cw * dpr);
       canvas.height = Math.round(ch * dpr);
       canvas.style.width = `${cw}px`;
@@ -228,7 +228,7 @@ const FrameAnimation = () => {
       <canvas 
         ref={canvasRef} 
         className="w-full h-full opacity-100 block" 
-        style={{ willChange: 'transform', transform: 'translateZ(0)' }} 
+        style={{ willChange: 'transform', transform: 'translateZ(0)', filter: 'contrast(1.1) brightness(1.08)' }} 
       />
       {/* Dynamic Vignette */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_40%,rgba(0,0,0,0.85)_100%)] pointer-events-none"></div>
