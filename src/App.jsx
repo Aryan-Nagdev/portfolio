@@ -7,6 +7,13 @@ import About from './components/About'
 import Contact from './components/Contact'
 
 function App() {
+  React.useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
     <div className="relative selection:bg-primary/30 selection:text-white">
       <Navbar />

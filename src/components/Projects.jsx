@@ -5,6 +5,22 @@ import { ExternalLink } from 'lucide-react';
 const Github = ({size=24}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.2c3-.3 6-1.5 6-6.5a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 5 3 6.2 6 6.5a4.8 4.8 0 0 0-1 3.2v4"></path></svg>;
 
 const Projects = () => {
+  const [loadIframes, setLoadIframes] = React.useState(false);
+  const sectionRef = React.useRef(null);
+
+  React.useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          setLoadIframes(true);
+        }
+      },
+      { rootMargin: '200px' }
+    );
+    if (sectionRef.current) observer.observe(sectionRef.current);
+    return () => observer.disconnect();
+  }, []);
+
   const projects = [
     { 
       id: 1, 
@@ -63,7 +79,7 @@ const Projects = () => {
   ];
 
   return (
-    <section id="projects" className="min-h-screen py-32 px-6 relative z-20 bg-black">
+    <section id="projects" ref={sectionRef} className="min-h-screen py-32 px-6 relative z-20 bg-black">
       {/* Background Glows */}
       <div className="absolute top-1/4 left-0 w-96 h-96 bg-primary/5 rounded-full blur-[120px] pointer-events-none"></div>
       <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-white/5 rounded-full blur-[150px] pointer-events-none"></div>
@@ -91,18 +107,24 @@ const Projects = () => {
               {/* Animated Border Glow (Optimized) */}
               <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
 
-              {/* Media Container: Live Vercel iframe embed if deployed, otherwise high quality image */}
+              {/* Media Container: Live Vercel iframe embed if deployed & in view, otherwise high quality image */}
               <div className="w-full aspect-[16/9] overflow-hidden relative border-b border-white/5 bg-black">
                 {project.live && project.live.includes('.vercel.app') ? (
-                  <iframe 
-                    src={project.live} 
-                    title={project.title}
-                    tabIndex={-1}
-                    inert=""
-                    sandbox="allow-scripts allow-same-origin"
-                    className="w-[200%] h-[200%] scale-50 origin-top-left border-0 pointer-events-none opacity-90 group-hover:opacity-100 transition-opacity duration-500"
-                    loading="lazy"
-                  />
+                  loadIframes ? (
+                    <iframe 
+                      src={project.live} 
+                      title={project.title}
+                      tabIndex={-1}
+                      inert=""
+                      sandbox="allow-scripts allow-same-origin"
+                      className="w-[260%] h-[260%] scale-[0.385] origin-top-left border-0 pointer-events-none opacity-90 group-hover:opacity-100 transition-opacity duration-500"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div className="w-full h-full bg-black/60 flex items-center justify-center text-white/30 text-xs font-ui tracking-widest uppercase">
+                      Preview Standby
+                    </div>
+                  )
                 ) : (
                   <img 
                     src={project.image} 
