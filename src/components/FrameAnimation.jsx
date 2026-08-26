@@ -165,7 +165,7 @@ const FrameAnimation = () => {
 
           ctx.imageSmoothingEnabled = true;
           ctx.imageSmoothingQuality = 'high';
-          ctx.drawImage(img, ox, oy, dw, dh);
+          ctx.drawImage(img, Math.round(ox), Math.round(oy), Math.round(dw), Math.round(dh));
         }
 
         // Draw Large Debris Fragments over background
