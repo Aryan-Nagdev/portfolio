@@ -9,16 +9,20 @@ const Projects = () => {
   const sectionRef = React.useRef(null);
 
   React.useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) {
-          setLoadIframes(true);
-        }
-      },
-      { rootMargin: '200px' }
-    );
-    if (sectionRef.current) observer.observe(sectionRef.current);
-    return () => observer.disconnect();
+    const handleScroll = () => {
+      if (window.scrollY > 300) {
+        setLoadIframes(true);
+      }
+    };
+
+    // Check if user already scrolled or when scroll event fires
+    if (window.scrollY > 300) {
+      setLoadIframes(true);
+    } else {
+      window.addEventListener('scroll', handleScroll, { passive: true });
+    }
+
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const projects = [
